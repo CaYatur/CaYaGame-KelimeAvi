@@ -14,7 +14,7 @@
 })(typeof window !== 'undefined' ? window : globalThis, function (window) {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.0.1';
   var listeners = {};
   function on(ev, fn) { (listeners[ev] = listeners[ev] || []).push(fn); return function () { off(ev, fn); }; }
   function off(ev, fn) { listeners[ev] = (listeners[ev] || []).filter(function (f) { return f !== fn; }); }
@@ -452,6 +452,8 @@
     return new Promise(function (r) { setTimeout(function () { v.hostId = devHost(); v.players = devPlayers(); r(v); }, 300); });
   }
 
+  function devJoined(v) { handleEvent('room.joined', v); return v; }
+
   function standalone(method, a) {
     switch (method) {
       case 'storage.set': case 'storage.remove': case 'storage.clear': localPut(); return Promise.resolve(true);
@@ -484,8 +486,9 @@
       case 'ui.fullscreen': try { if (a.on) document.documentElement.requestFullscreen(); else document.exitFullscreen(); } catch (e) { /* */ } return Promise.resolve(true);
       case 'ui.signIn': console.info('[CaYaGame] giriş yalnız game.cayadev.com üzerinde çalışır.'); return Promise.resolve(false);
       case 'ui.toast': console.info('[CaYaGame]', a.text); return Promise.resolve(true);
-      case 'ui.lobby': case 'room.quick': case 'room.create': return devJoin('LOCAL');
-      case 'room.join': return devJoin(String(a.code || 'LOCAL').toUpperCase());
+      // Sitede odaya girişi "room.joined" olayı bildirir; yerelde de aynısı olsun ki oyunun on('room') dinleyicisi çalışsın.
+      case 'ui.lobby': case 'room.quick': case 'room.create': return devJoin('LOCAL').then(devJoined);
+      case 'room.join': return devJoin(String(a.code || 'LOCAL').toUpperCase()).then(devJoined);
       case 'room.list': return Promise.resolve([]);
       case 'room.leave': devSend({ t: 'bye' }); if (dev.channel) dev.channel.close(); dev.channel = null; clearInterval(dev.timer); return Promise.resolve(true);
       case 'room.send': devSend({ t: 'msg', to: a.to, data: a.data }); if (a.to === 'all' || (a.to === 'host' && rooms.isHost) || a.to === rooms.me) setTimeout(function () { handleEvent('room.msg', { from: rooms.me, data: a.data }); }, 0); return Promise.resolve({ delivered: Object.keys(dev.peers).length });

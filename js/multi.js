@@ -38,8 +38,8 @@
       e.preventDefault();
       G.player.setName($('name-input').value).then(function () { render(); A.toast('✓'); }).catch(function () { A.toast(t('multi.nameNeeded'), 'bad'); });
     });
-    $('room-lobby').addEventListener('click', function () { if (needName() && G.env !== 'hub') { $('name-input').focus(); A.toast(t('multi.nameNeeded'), 'bad'); return; } A.Audio.play('click'); G.rooms.openLobby().then(onRoom).catch(function () {}); });
-    $('room-quick').addEventListener('click', function () { if (needName() && G.env !== 'hub') { $('name-input').focus(); A.toast(t('multi.nameNeeded'), 'bad'); return; } A.Audio.play('click'); G.rooms.quickJoin({}).then(onRoom).catch(function (e) { A.toast(String(e && e.code || e), 'bad'); }); });
+    $('room-lobby').addEventListener('click', function () { if (needName() && G.env !== 'hub') { $('name-input').focus(); A.toast(t('multi.nameNeeded'), 'bad'); return; } A.Audio.play('click'); G.rooms.openLobby().catch(function () {}); });
+    $('room-quick').addEventListener('click', function () { if (needName() && G.env !== 'hub') { $('name-input').focus(); A.toast(t('multi.nameNeeded'), 'bad'); return; } A.Audio.play('click'); G.rooms.quickJoin({}).catch(function (e) { A.toast(String(e && e.code || e), 'bad'); }); });
     $('room-back').addEventListener('click', function () { A.Audio.play('click'); if (G.rooms.inRoom) leaveConfirm(); else A.home(); });
     $('room-leave').addEventListener('click', function () { leave(); });
     $('room-invite').addEventListener('click', function () {
