@@ -305,7 +305,7 @@ input:not([type]), input[type="text"] { min-height: 44px; padding: 0 14px; borde
 
 /* çok oyunculu */
 .mp-scores { display: grid; gap: 6px; }
-.mp-row { position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; background: var(--card2); box-shadow: var(--hair), inset 4px 0 0 var(--pc); }
+.mp-row { position: relative; overflow: hidden; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; background: var(--card2); box-shadow: var(--hair), inset 4px 0 0 var(--pc); }
 .mp-row img { border-radius: 50%; object-fit: cover; position: relative; z-index: 1; }
 .mp-row .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; z-index: 1; }
 .mp-row b { font-variant-numeric: tabular-nums; position: relative; z-index: 1; }
@@ -444,3 +444,8 @@ input:not([type]), input[type="text"] { min-height: 44px; padding: 0 14px; borde
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+
+.mp-row .name { flex: 1; min-width: 0; }
+.btn-report { position: relative; z-index: 1; border: 0; padding: 4px 9px; border-radius: 999px; background: rgba(248, 113, 113, .14); color: #fca5a5; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+.btn-report:hover { background: rgba(248, 113, 113, .26); }
+.tag.off { color: #fca5a5; }

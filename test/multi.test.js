@@ -84,3 +84,63 @@ test('iki oyuncu aynı ızgarada yarışır', async () => {
     assert.deepEqual(B.errors(), []);
   } finally { A.close(); B.close(); }
 });
+
+test('SDK 1.0.3: Bildir düğmesi, sekme dönüşü ve kopma durumu', { timeout: 25000 }, async () => {
+  const A = await openPage({ lang: 'tr' });
+  await sleep(30);
+  const B = await openPage({ lang: 'tr' });
+  try {
+    assert.equal(A.win.CaYaGame.version, '1.0.3');
+    assert.equal(B.win.CaYaGame.version, '1.0.3');
+
+    await joinAs(A, 'Ayşe');
+    await sleep(60);
+    await joinAs(B, 'Mehmet');
+    await A.until(() => A.$('room-players').querySelectorAll('li').length === 2, 4000, 'A odada 2 oyuncu');
+    await B.until(() => B.$('room-players').querySelectorAll('li').length === 2, 4000, 'B odada 2 oyuncu');
+
+    // Hem host (A) hem misafir (B) lobi listesinde diğer oyuncuyu bildirebilir, kendini değil
+    const repA = A.$('room-players').querySelectorAll('[data-report]');
+    const repB = B.$('room-players').querySelectorAll('[data-report]');
+    assert.equal(repA.length, 1);
+    assert.equal(repB.length, 1);
+    assert.equal(repA[0].dataset.report, B.win.CaYaGame.rooms.me);
+    assert.equal(repB[0].dataset.report, A.win.CaYaGame.rooms.me);
+
+    // Bildir düğmesi rooms.report(playerId) çağrısını note olmadan yapar
+    const calls = [];
+    const origReport = A.win.CaYaGame.rooms.report;
+    A.win.CaYaGame.rooms.report = (...args) => { calls.push(args); return origReport.apply(A.win.CaYaGame.rooms, args); };
+    repA[0].click();
+    assert.equal(calls.length, 1);
+    assert.deepEqual(calls[0], [B.win.CaYaGame.rooms.me]);
+
+    // Yarış başlat -> maç içi skor tablosunda da Bildir düğmesi var
+    A.$('rs-size').value = '10';
+    A.$('rs-size').dispatchEvent({ type: 'change', bubbles: false });
+    await sleep(60);
+    A.$('room-start').click();
+    await B.until(() => B.visible('s-play'), 4000, 'B yarışa girer');
+    const mpRepB = B.$('mp-scores').querySelectorAll('[data-report]');
+    assert.equal(mpRepB.length, 1);
+    assert.equal(mpRepB[0].dataset.report, A.win.CaYaGame.rooms.me);
+
+    // B sekmeden gidip geri döner (visibility), hâlâ kelime seçebilir
+    B.win.CaYaGame._internal.handleEvent('visibility', { hidden: true });
+    B.win.CaYaGame._internal.handleEvent('visibility', { hidden: false });
+    await sleep(80);
+    const words = B.words().map((w) => w.word);
+    const at = locate(B.grid(), 10, words[0]);
+    B.drag(10, at[0], at[1]);
+    await B.until(() => B.words()[0].found, 3000, 'sekme dönüşünde B kelime bulabilir');
+
+    // Kopma ve yeniden bağlanma bildirimi
+    A.win.CaYaGame._internal.handleEvent('room.player', { event: 'update', player: { id: B.win.CaYaGame.rooms.me, name: 'Mehmet', connected: false } });
+    await A.until(() => /bağlantısı koptu/.test(A.text('toasts')), 2000, 'kopma uyarısı');
+    A.win.CaYaGame._internal.handleEvent('room.player', { event: 'reconnect', player: { id: B.win.CaYaGame.rooms.me, name: 'Mehmet', connected: true } });
+    await A.until(() => /yeniden bağlandı/.test(A.text('toasts')), 2000, 'yeniden bağlanma uyarısı');
+
+    assert.deepEqual(A.errors(), []);
+    assert.deepEqual(B.errors(), []);
+  } finally { A.close(); B.close(); }
+});

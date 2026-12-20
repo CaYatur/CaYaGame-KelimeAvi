@@ -176,6 +176,12 @@
       }
     });
     root.addEventListener('blur', function () { root.classList.remove('kb'); renderCursor(); });
+    function resetInput() {
+      drag = null; tapStart = null; anchor = null; clearSel();
+      cellsEl.forEach(function (el) { el.classList.remove('anchor'); });
+    }
+    if (typeof window !== 'undefined') window.addEventListener('blur', resetInput);
+    if (typeof document !== 'undefined') document.addEventListener('visibilitychange', function () { if (document.hidden) resetInput(); });
 
     return {
       setState: setState, setLetters: setLetters, markFound: markFound, clearFound: clearFound,

@@ -152,7 +152,13 @@
     "react": "Tepki gönder",
     "joined": "{name} odaya girdi.",
     "left": "{name} odadan çıktı.",
-    "newHost": "Oda sahibi artık {name}."
+    "newHost": "Oda sahibi artık {name}.",
+    "report": "Bildir",
+    "reportPlayer": "{name} oyuncusunu bildir",
+    "reportFailed": "Bildirim gönderilemedi.",
+    "disconnectedTag": "Bağlantı koptu",
+    "disconnected": "{name} bağlantısı koptu.",
+    "reconnected": "{name} yeniden bağlandı."
   },
   "stats": {
     "title": "Başarımlar ve skorlar",
