@@ -1,6 +1,6 @@
 # Kelime Avı
 
-**Türkçe** · [English](README.en.md)
+**Türkçe** · [English](README.en.md) · Oyuncu tanıtımı: [ABOUT.tr.md](ABOUT.tr.md) · [ABOUT.en.md](ABOUT.en.md)
 
 ![Kelime Avı](assets/cover.png)
 

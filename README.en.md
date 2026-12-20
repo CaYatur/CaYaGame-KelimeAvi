@@ -1,6 +1,6 @@
 # Word Hunt (Kelime Avı)
 
-[Türkçe](README.md) · **English**
+[Türkçe](README.md) · **English** · Player guide: [ABOUT.en.md](ABOUT.en.md) · [ABOUT.tr.md](ABOUT.tr.md)
 
 ![Word Hunt](assets/cover.png)
 
