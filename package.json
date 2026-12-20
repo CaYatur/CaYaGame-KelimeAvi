@@ -1,0 +1,14 @@
+{
+  "name": "cayagame-kelime-avi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kelime Avı / Word Hunt: game.cayadev.com için Türkçe ve İngilizce kelime bulmaca oyunu",
+  "license": "MIT",
+  "author": "Çağan Turgut (CaYaDev)",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node tools/serve.js 8080",
+    "test": "node --test \"test/*.test.js\"",
+    "images": "python tools/images.py"
+  }
+}

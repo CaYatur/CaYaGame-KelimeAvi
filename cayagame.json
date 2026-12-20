@@ -1,0 +1,72 @@
+{
+  "$schema": "https://game.cayadev.com/schema/cayagame-1.json",
+  "format": 1,
+  "id": "kelime-avi",
+  "version": "1.0.0",
+  "name": { "tr": "Kelime Avı", "en": "Word Hunt" },
+  "summary": {
+    "tr": "Harf ızgarasına saklanmış kelimeleri sürükleyerek bul: 16 konu paketi, günün bulmacası, zamana karşı ve arkadaşlarla aynı ızgarada yarış.",
+    "en": "Drag across the letter grid to find hidden words: 16 theme packs, a daily puzzle, time attack and live races on the same grid."
+  },
+  "descriptionFiles": { "tr": "docs/oyun.tr.md", "en": "docs/game.en.md" },
+  "genre": "Kelime",
+  "tags": ["kelime", "bulmaca", "türkçe", "english", "çok oyunculu", "günlük"],
+  "languages": { "default": "tr", "supported": ["tr", "en"], "files": "locales/{lang}.json" },
+  "root": ".",
+  "entry": "index.html",
+  "multiplayer": {
+    "mode": "optional",
+    "minPlayers": 2,
+    "maxPlayers": 8,
+    "publicRooms": true,
+    "privateRooms": true,
+    "quickJoin": true,
+    "lobby": "hub",
+    "chat": true,
+    "spectators": false,
+    "lateJoin": true
+  },
+  "identity": { "nameField": true, "avatarField": true, "defaultAvatar": "assets/avatar.png" },
+  "leaderboards": [
+    { "id": "timed", "name": { "tr": "Zamana karşı", "en": "Time attack" }, "order": "desc", "format": "integer", "min": 0, "max": 1000000 },
+    { "id": "words", "name": { "tr": "Toplam kelime", "en": "Total words" }, "order": "desc", "format": "integer", "min": 0, "max": 10000000 },
+    { "id": "streak", "name": { "tr": "Günlük seri", "en": "Daily streak" }, "order": "desc", "format": "integer", "min": 0, "max": 100000 },
+    { "id": "stars", "name": { "tr": "Toplam yıldız", "en": "Total stars" }, "order": "desc", "format": "integer", "min": 0, "max": 1000 }
+  ],
+  "achievements": [
+    { "id": "first-word", "name": { "tr": "İlk av", "en": "First catch" }, "description": { "tr": "İlk kelimeni bul.", "en": "Find your first word." } },
+    { "id": "first-puzzle", "name": { "tr": "Bulmaca çözücü", "en": "Puzzle solver" }, "description": { "tr": "Bir bulmacayı bitir.", "en": "Finish a puzzle." } },
+    { "id": "three-stars", "name": { "tr": "Üç yıldız", "en": "Three stars" }, "description": { "tr": "Bir seviyeden 3 yıldız al.", "en": "Get 3 stars on a level." } },
+    { "id": "no-hints", "name": { "tr": "Kendi gözümle", "en": "My own eyes" }, "description": { "tr": "En az 10 kelimelik bir bulmacayı ipucusuz bitir.", "en": "Finish a 10+ word puzzle without hints." } },
+    { "id": "combo-5", "name": { "tr": "Seri avcı", "en": "Streak hunter" }, "description": { "tr": "5 kelimelik seri yap.", "en": "Build a 5-word combo." } },
+    { "id": "long-word", "name": { "tr": "Uzun soluk", "en": "Long breath" }, "description": { "tr": "10 harf ya da daha uzun bir kelime bul.", "en": "Find a word of 10 or more letters." } },
+    { "id": "backwards-25", "name": { "tr": "Aynadan bakış", "en": "Mirror reader" }, "description": { "tr": "Tersten yazılmış 25 kelime bul.", "en": "Find 25 backwards words." } },
+    { "id": "bonus-word", "name": { "tr": "Listede yoktu", "en": "Off the list" }, "description": { "tr": "Bir bonus kelime bul.", "en": "Find a bonus word." } },
+    { "id": "speedy", "name": { "tr": "Şimşek", "en": "Lightning" }, "description": { "tr": "Bir bulmacayı 60 saniyenin altında bitir.", "en": "Finish a puzzle in under 60 seconds." } },
+    { "id": "pack-complete", "name": { "tr": "Paket tamam", "en": "Pack complete" }, "description": { "tr": "Bir paketin bütün seviyelerini bitir.", "en": "Finish every level in a pack." } },
+    { "id": "all-stars", "name": { "tr": "Gökyüzü", "en": "Full sky" }, "description": { "tr": "Bir paketin bütün seviyelerinden 3 yıldız al.", "en": "Get 3 stars on every level in a pack." }, "hidden": true },
+    { "id": "daily-first", "name": { "tr": "Günaydın", "en": "Good morning" }, "description": { "tr": "Günün bulmacasını çöz.", "en": "Solve a daily puzzle." } },
+    { "id": "daily-7", "name": { "tr": "Bir hafta", "en": "One week" }, "description": { "tr": "7 günlük seri yap.", "en": "Reach a 7-day streak." } },
+    { "id": "timed-20", "name": { "tr": "Saatle yarış", "en": "Beat the clock" }, "description": { "tr": "Zamana karşı kipte tek seferde 20 kelime bul.", "en": "Find 20 words in one time attack run." } },
+    { "id": "multi-win", "name": { "tr": "Yarış birincisi", "en": "Race winner" }, "description": { "tr": "Bir çok oyunculu yarışı kazan.", "en": "Win a multiplayer race." } },
+    { "id": "polyglot", "name": { "tr": "İki dilli", "en": "Bilingual" }, "description": { "tr": "Hem Türkçe hem İngilizce bir bulmaca çöz.", "en": "Solve a puzzle in both Turkish and English." } },
+    { "id": "words-500", "name": { "tr": "Kelime ustası", "en": "Word master" }, "description": { "tr": "Toplam 500 kelime bul.", "en": "Find 500 words in total." } },
+    { "id": "words-2000", "name": { "tr": "Yürüyen sözlük", "en": "Walking dictionary" }, "description": { "tr": "Toplam 2000 kelime bul.", "en": "Find 2000 words in total." }, "hidden": true }
+  ],
+  "cloudSave": true,
+  "media": { "icon": "assets/icon.png", "cover": "assets/cover.png", "accent": "#0e7490" },
+  "display": { "orientation": "any", "background": "#0a0d14" },
+  "input": ["mouse", "touch", "keyboard"],
+  "permissions": ["fullscreen", "clipboard-write"],
+  "ageRating": "everyone",
+  "credits": [
+    { "name": "Çağan Turgut (CaYaDev)", "role": { "tr": "Yapım", "en": "Made by" } },
+    { "name": "Geist (Vercel), SIL Open Font License 1.1", "role": { "tr": "Yazı tipi", "en": "Typeface" } }
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/CaYatur/CaYaGame-KelimeAvi",
+  "releaseNotes": {
+    "tr": "İlk sürüm: 16 konu paketi, 128 seviye, günün bulmacası, zamana karşı, çok oyunculu yarış, 18 başarım ve 4 skor tablosu.",
+    "en": "First version: 16 theme packs, 128 levels, daily puzzle, time attack, multiplayer races, 18 achievements and 4 leaderboards."
+  }
+}
