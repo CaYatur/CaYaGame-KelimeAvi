@@ -54,7 +54,7 @@
       points.forEach(function (pt, k) {
         for (var i = 0; i < 7; i++) {
           var a = Math.random() * Math.PI * 2; var sp = 1 + Math.random() * 3.2;
-          add({ x: pt.x, y: pt.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1, g: 0.06, drag: 0.96, rot: 0, vr: 0.1, size: 4 + Math.random() * 5, life: 520 + k * 25 + Math.random() * 300, color: i % 3 ? color : '#ffffff', shape: i % 4 ? 'dot' : 'star', shrink: true });
+          add({ x: pt.x, y: pt.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1, g: 0.06, drag: 0.96, rot: 0, vr: 0.1, size: 4 + Math.random() * 5, life: 520 + k * 25 + Math.random() * 300, color: i % 3 ? color : '#ffffff', shape: 'rect', shrink: true });
         }
       });
       start();
@@ -63,7 +63,7 @@
     confetti: function (colors) {
       var w = global.innerWidth;
       for (var i = 0; i < 160; i++) {
-        add({ x: Math.random() * w, y: -20 - Math.random() * 200, vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 3, g: 0.05, drag: 0.995, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, size: 8 + Math.random() * 8, life: 2600 + Math.random() * 1400, color: colors[i % colors.length], shape: i % 5 ? 'rect' : 'star' });
+        add({ x: Math.random() * w, y: -20 - Math.random() * 200, vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 3, g: 0.05, drag: 0.995, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, size: 8 + Math.random() * 8, life: 2600 + Math.random() * 1400, color: colors[i % colors.length], shape: 'rect' });
       }
       start();
     },

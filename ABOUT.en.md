@@ -5,7 +5,7 @@ Find the words hidden in the letter grid: press the first letter, drag your fing
 - **Theme packs:** Animals, Food, Space, Music, The sea and more. 16 packs with 8 levels each, 128 levels in total. Grids grow from 8×8 to 14×14, word lists grow from 6 to 13 words, and directions get trickier. The stars you earn unlock new packs.
 - **Daily puzzle:** Everyone solves the same grid today. Solve it every day to grow your streak, and copy your result to share it.
 - **Time attack:** You have 2 minutes. Every word adds time, and clearing the grid brings a fresh one.
-- **Race your friends:** 2 to 8 players race on the same grid. Whoever finds a word first takes it, and long or backwards words score more. The host picks the theme, grid size, time and grid language; invite links, a live scoreboard and reaction emojis are included.
+- **Race your friends:** 2 to 8 players race on the same grid. Whoever finds a word first takes it, and long or backwards words score more. The host picks the theme, grid size, time and grid language; invite links, a live scoreboard and quick reactions are included.
 - **18 achievements and 4 leaderboards** (time attack, total words, daily streak, total stars).
 - **Comfortable play:** Keyboard controls and settings for reduced motion, high contrast and a left-handed layout.
 

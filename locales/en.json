@@ -1,6 +1,6 @@
 {
   "title": "Word Hunt",
-  "tagline": "Hunt down the words hiding between the letters.",
+  "tagline": "Find the words between the letters.",
   "loading": "Loading…",
   "you": "You",
   "guest": "Guest",
@@ -85,7 +85,8 @@
     "bonusFound": "Bonus word: {word}",
     "timeUp": "Time's up!",
     "boardClear": "Grid cleared! +{n} seconds",
-    "keyboardHelp": "Move with the arrow keys, press Space to start and finish, Esc to cancel."
+    "keyboardHelp": "Move with the arrow keys, press Space to start and finish, Esc to cancel.",
+    "coins": "Coins"
   },
   "result": {
     "win": "Well done!",
@@ -208,5 +209,13 @@
   "dir": {
     "reversed": "Backwards",
     "diagonal": "Diagonal"
+  },
+  "saved": "Saved.",
+  "react": {
+    "clap": "Bravo",
+    "fire": "On fire",
+    "wow": "Wow",
+    "phew": "Close one",
+    "gg": "Good race"
   }
 }

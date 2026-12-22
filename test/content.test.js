@@ -99,6 +99,8 @@ test('cayagame.json game.cayadev.com denetleyicisinden geçer', (t) => {
 test('görseller doğru boyutta', () => {
   const size = (p) => { const b = fs.readFileSync(path.join(ROOT, p)); assert.equal(b.toString('ascii', 1, 4), 'PNG'); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
   assert.deepEqual(size('assets/icon.png'), [512, 512]);
-  assert.deepEqual(size('assets/cover.png'), [1200, 630]);
+  const webp = (p) => { const b = fs.readFileSync(path.join(ROOT, p)); assert.equal(b.toString('ascii', 8, 16), 'WEBPVP8X'); return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1]; };
+  assert.deepEqual(webp('assets/cover.webp'), [1200, 630]);
+  for (const s of manifest.media.screenshots) assert.deepEqual(webp(s), [1600, 900]);
   assert.deepEqual(size('assets/avatar.png'), [256, 256]);
 });

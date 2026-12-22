@@ -1,6 +1,6 @@
 {
   "title": "Kelime Avı",
-  "tagline": "Harflerin arasına saklanmış kelimeleri parmağınla avla.",
+  "tagline": "Harflerin arasındaki kelimeleri bul.",
   "loading": "Yükleniyor…",
   "you": "Sen",
   "guest": "Misafir",
@@ -85,7 +85,8 @@
     "bonusFound": "Bonus kelime: {word}",
     "timeUp": "Süre doldu!",
     "boardClear": "Izgara temizlendi! +{n} saniye",
-    "keyboardHelp": "Ok tuşlarıyla gez, Boşluk ile başla ve bitir, Esc ile vazgeç."
+    "keyboardHelp": "Ok tuşlarıyla gez, Boşluk ile başla ve bitir, Esc ile vazgeç.",
+    "coins": "Altın"
   },
   "result": {
     "win": "Tebrikler!",
@@ -208,5 +209,13 @@
   "dir": {
     "reversed": "Ters",
     "diagonal": "Çapraz"
+  },
+  "saved": "Kaydedildi.",
+  "react": {
+    "clap": "Bravo",
+    "fire": "Yanıyorsun",
+    "wow": "Vay",
+    "phew": "Ucuz atlattım",
+    "gg": "İyi yarış"
   }
 }

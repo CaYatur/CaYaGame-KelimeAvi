@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
 <title>Kelime Avı</title>
 <link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/style.css">
 <!-- game.cayadev.com'da SDK sitenin kendisinden gelir. Site dışında (yerelde) açılırsa js/boot.js depodaki kopyayı yükler. -->
 <script src="/sdk/v1/cayagame.js"></script>
@@ -13,6 +14,8 @@
 <script src="js/core.js" defer></script>
 <script src="js/audio.js" defer></script>
 <script src="js/fx.js" defer></script>
+<script src="js/iso.js" defer></script>
+<script src="js/scene.js" defer></script>
 <script src="js/board.js" defer></script>
 <script src="js/multi.js" defer></script>
 <script src="js/game.js" defer></script>
@@ -20,33 +23,22 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-logo" viewBox="0 0 64 64">
-      <rect x="3" y="3" width="58" height="58" rx="16" fill="currentColor" opacity=".14"/>
-      <g fill="currentColor" opacity=".55">
-        <circle cx="18" cy="18" r="3.2"/><circle cx="32" cy="18" r="3.2"/><circle cx="46" cy="18" r="3.2"/>
-        <circle cx="18" cy="32" r="3.2"/><circle cx="46" cy="32" r="3.2"/>
-        <circle cx="18" cy="46" r="3.2"/><circle cx="32" cy="46" r="3.2"/><circle cx="46" cy="46" r="3.2"/>
-      </g>
-      <path d="M16 48 L48 16" stroke="var(--teal)" stroke-width="12" stroke-linecap="round" opacity=".9"/>
-      <circle cx="16" cy="48" r="3.6" fill="#fff"/><circle cx="32" cy="32" r="3.6" fill="#fff"/><circle cx="48" cy="16" r="3.6" fill="#fff"/>
-      <circle cx="51" cy="51" r="5" fill="var(--red)"/>
-    </symbol>
     <symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="6" cy="10" rx="2" ry="2.6"/><ellipse cx="10" cy="6.2" rx="2" ry="2.7"/><ellipse cx="14.4" cy="6.2" rx="2" ry="2.7"/><ellipse cx="18.2" cy="10" rx="2" ry="2.6"/><path d="M12.2 11.5c-3 0-6 4.3-6 6.6 0 1.6 1.3 2.4 2.8 2.4 1.4 0 2.1-.7 3.2-.7s1.8.7 3.2.7c1.5 0 2.8-.8 2.8-2.4 0-2.3-3-6.6-6-6.6z"/></g></symbol>
-    <symbol id="i-bowl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h18a9 8 0 0 1-18 0z" fill="currentColor" fill-opacity=".25"/><path d="M8 20h8"/><path d="M9 8c0-1.5 1.5-1.5 1.5-3M13 8c0-1.5 1.5-1.5 1.5-3"/></g></symbol>
-    <symbol id="i-apple" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5c-1.5-1.3-4.8-1.6-6.4.8-1.8 2.7-.6 7.6 1.8 10.4 1.4 1.6 2.8 1.6 4.6.8 1.8.8 3.2.8 4.6-.8 2.4-2.8 3.6-7.7 1.8-10.4-1.6-2.4-4.9-2.1-6.4-.8z" fill="currentColor" fill-opacity=".25"/><path d="M12 7.5c0-2 .6-3.6 2-4.5"/><path d="M13 5.5c1.6-1.6 3.6-1.6 4.6-1-.6 1.6-2.4 2.4-4.6 1z" fill="currentColor"/></g></symbol>
-    <symbol id="i-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5 5 12h3.5L4.5 17.5h15L15.5 12H19z" fill="currentColor" fill-opacity=".25"/><path d="M12 17.5v4" stroke-linecap="round"/></g></symbol>
-    <symbol id="i-planet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5.6" fill="currentColor" fill-opacity=".25"/><ellipse cx="12" cy="12" rx="10.2" ry="3.4" transform="rotate(-22 12 12)"/><circle cx="19.5" cy="4.5" r=".9" fill="currentColor" stroke="none"/></g></symbol>
-    <symbol id="i-ball" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m12 7.5 4 2.9-1.5 4.7h-5L8 10.4z" fill="currentColor" fill-opacity=".35"/><path d="M12 3v4.5M16 10.4l4.4-1.6M14.5 15.1l2.8 3.7M9.5 15.1l-2.8 3.7M8 10.4 3.6 8.8"/></g></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h18a9 8 0 0 1-18 0z"/><path d="M8 20h8"/><path d="M9 8c0-1.5 1.5-1.5 1.5-3M13 8c0-1.5 1.5-1.5 1.5-3"/></g></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5c-1.5-1.3-4.8-1.6-6.4.8-1.8 2.7-.6 7.6 1.8 10.4 1.4 1.6 2.8 1.6 4.6.8 1.8.8 3.2.8 4.6-.8 2.4-2.8 3.6-7.7 1.8-10.4-1.6-2.4-4.9-2.1-6.4-.8z"/><path d="M12 7.5c0-2 .6-3.6 2-4.5"/><path d="M13 5.5c1.6-1.6 3.6-1.6 4.6-1-.6 1.6-2.4 2.4-4.6 1z" fill="currentColor"/></g></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5 5 12h3.5L4.5 17.5h15L15.5 12H19z"/><path d="M12 17.5v4" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-planet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5.6"/><ellipse cx="12" cy="12" rx="10.2" ry="3.4" transform="rotate(-22 12 12)"/><circle cx="19.5" cy="4.5" r=".9" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m12 7.5 4 2.9-1.5 4.7h-5L8 10.4z"/><path d="M12 3v4.5M16 10.4l4.4-1.6M14.5 15.1l2.8 3.7M9.5 15.1l-2.8 3.7M8 10.4 3.6 8.8"/></g></symbol>
     <symbol id="i-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18V5.5l10-2v12"/><ellipse cx="6.5" cy="18" rx="2.8" ry="2.2" fill="currentColor"/><ellipse cx="16.5" cy="15.5" rx="2.8" ry="2.2" fill="currentColor"/><path d="M9 9.5l10-2"/></g></symbol>
-    <symbol id="i-house" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 11 12 3.5l8.5 7.5V20a.5.5 0 0 1-.5.5H4a.5.5 0 0 1-.5-.5z" fill="currentColor" fill-opacity=".25"/><path d="M10 20.5v-5.5h4v5.5"/></g></symbol>
-    <symbol id="i-case" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5" fill="currentColor" fill-opacity=".25"/><path d="M9 7V5.2C9 4.5 9.5 4 10.2 4h3.6c.7 0 1.2.5 1.2 1.2V7M3 12.5h18"/></g></symbol>
-    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8.5-5-8.5-11A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 2.9c0 6-8.5 11-8.5 11z" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5.5 12h3l1.5-2.5 2 5 1.5-2.5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17.5a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17.3 8.6 4.5 4.5 0 0 1 17 17.5z" fill="currentColor" fill-opacity=".25"/><path d="M9 20.5l-.6 1.2M13 20.5l-.6 1.2M17 20.5l-.6 1.2"/></g></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 11 12 3.5l8.5 7.5V20a.5.5 0 0 1-.5.5H4a.5.5 0 0 1-.5-.5z"/><path d="M10 20.5v-5.5h4v5.5"/></g></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.2C9 4.5 9.5 4 10.2 4h3.6c.7 0 1.2.5 1.2 1.2V7M3 12.5h18"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8.5-5-8.5-11A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 2.9c0 6-8.5 11-8.5 11z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5.5 12h3l1.5-2.5 2 5 1.5-2.5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17.5a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17.3 8.6 4.5 4.5 0 0 1 17 17.5z"/><path d="M9 20.5l-.6 1.2M13 20.5l-.6 1.2M17 20.5l-.6 1.2"/></g></symbol>
     <symbol id="i-atom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></g></symbol>
-    <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="6.5" width="14" height="14" rx="2.5" fill="currentColor" fill-opacity=".25"/><path d="M9.5 6.5V3.5h5v3M9 10.5v6M15 10.5v6M8 20.5v1.2M16 20.5v1.2"/></g></symbol>
-    <symbol id="i-chip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" fill-opacity=".25"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></g></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="6.5" width="14" height="14" rx="2.5"/><path d="M9.5 6.5V3.5h5v3M9 10.5v6M15 10.5v6M8 20.5v1.2M16 20.5v1.2"/></g></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></g></symbol>
     <symbol id="i-wave" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 9c2.5 0 2.5-2.5 5-2.5S9.5 9 12 9s2.5-2.5 5-2.5S19.5 9 22 9"/><path d="M2 14c2.5 0 2.5-2.5 5-2.5S9.5 14 12 14s2.5-2.5 5-2.5S19.5 14 22 14"/><path d="M2 19c2.5 0 2.5-2.5 5-2.5S9.5 19 12 19s2.5-2.5 5-2.5S19.5 19 22 19" opacity=".5"/></g></symbol>
-    <symbol id="i-shapes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="4.5" fill="currentColor" fill-opacity=".3"/><path d="M16.5 3 21.5 12h-10z"/><rect x="11" y="13.5" width="8" height="8" rx="1.5" fill="currentColor" fill-opacity=".3"/></g></symbol>
+    <symbol id="i-shapes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="4.5"/><path d="M16.5 3 21.5 12h-10z"/><rect x="11" y="13.5" width="8" height="8" rx="1.5"/></g></symbol>
     <symbol id="i-mixed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l10 10h4M3 17h4l10-10h4M18.5 4.5 21 7l-2.5 2.5M18.5 14.5 21 17l-2.5 2.5"/></g></symbol>
 
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -54,76 +46,63 @@
     <symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></g></symbol>
     <symbol id="i-mute" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></symbol>
     <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5" stroke-linecap="round"/><circle cx="12" cy="12" r="6.6"/></g></symbol>
-    <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5.9 1.2.9 2v.7h5.4v-.7c0-.8.3-1.5.9-2A6 6 0 0 0 12 3z" fill="currentColor" fill-opacity=".25"/></g></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5.9 1.2.9 2v.7h5.4v-.7c0-.8.3-1.5.9-2A6 6 0 0 0 12 3z"/></g></symbol>
     <symbol id="i-shuffle" viewBox="0 0 24 24"><use href="#i-mixed"/></symbol>
     <symbol id="i-rotate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3.5v5h-5"/></g></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></g></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
-    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#f59e0b"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#fde68a" stroke-width="1.6"/><path d="M10 8.5h3a2 2 0 0 1 0 4h-3v-4zM10 12.5h3.4a2 2 0 0 1 0 4H10v-4z" fill="none" stroke="#92400e" stroke-width="1.6"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></symbol>
-    <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="currentColor" fill-opacity=".3"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3.5M8 21h8M9.5 17.5h5V21h-5z"/></g></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></g></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.5" fill="currentColor" fill-opacity=".3"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="7.5" r="2.8"/><path d="M17.5 13c2.3.3 3.7 1.9 4.2 4.5"/></g></symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="currentColor" fill-opacity=".2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></g></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3 2.5 8 12 13l9.5-5z" fill="currentColor" fill-opacity=".3"/><path d="m2.5 12.5 9.5 5 9.5-5M2.5 16.5l9.5 5 9.5-5"/></g></symbol>
-    <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.8"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></g></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g></symbol>
-    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.5c1 3.5 5.5 5.5 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.5 1.5-4 2.5-5 .2 1.6 1 2.6 2 3-.6-3 .2-6 1-8.5z" fill="currentColor"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor" fill-opacity=".25"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></g></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6z" fill="currentColor"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></g></symbol>
     <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3.5 8l4.5 4 4-6.5 4 6.5 4.5-4-1.8 10.5H5.3z" fill="currentColor"/></symbol>
   </defs>
 </svg>
 
-<div class="glow" aria-hidden="true"></div>
+<canvas id="scene" class="scene" aria-hidden="true"></canvas>
 <canvas id="fx" class="fx" aria-hidden="true"></canvas>
 
-<header class="top">
-  <button class="brand" id="brand" type="button">
-    <svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg>
-    <span data-i18n="title">Kelime Avı</span>
-  </button>
-  <div class="top-actions">
-    <span class="pill coins" id="coins" title=""><svg aria-hidden="true"><use href="#i-coin"/></svg><b id="coins-n">0</b></span>
-    <button class="icon-btn" id="btn-sound" type="button" aria-pressed="true"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
-    <button class="icon-btn" id="btn-settings" type="button" data-i18n-attr="aria-label:menu.settings;title:menu.settings"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
-    <select id="lang" class="lang" data-i18n-attr="aria-label:menu.language"></select>
-  </div>
-</header>
+<div class="tools">
+  <button class="icon-btn" id="btn-sound" type="button" aria-pressed="true"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+  <button class="icon-btn" id="btn-settings" type="button" data-i18n-attr="aria-label:menu.settings;title:menu.settings"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+</div>
 
 <main class="app" id="app">
   <p class="loading" id="loading" data-i18n="loading">Yükleniyor…</p>
 
   <!-- Ana menü -->
-  <section class="screen" id="s-home" hidden>
-    <div class="hero card">
-      <div class="hero-art" aria-hidden="true" id="hero-art"></div>
-      <div class="hero-text">
-        <h1 data-i18n="title">Kelime Avı</h1>
-        <p data-i18n="tagline"></p>
+  <section class="screen split" id="s-home" hidden>
+    <div class="pane">
+      <header class="brandrow">
+        <button class="brand" id="brand" type="button" data-i18n-attr="aria-label:title"><img src="assets/icon.png" alt="" width="40" height="40"></button>
+        <svg class="wordmark" viewBox="0 0 287.34 36.78" role="img" aria-label="CaYaDev"><g class="wm-red"><polygon points="47.33 0 34.18 8.71 8.62 8.71 8.62 29.55 34.07 29.55 47.33 36.7 0 36.7 0 0 47.33 0"/><polygon points="133.16 .05 115.25 21.85 112.95 36.78 107.85 36.78 104.27 21.85 83.58 .05 90.78 .05 109.93 16.85 125.95 .05 133.16 .05"/><path d="M84.34,18.89l-1.61-4.21L77.14,0h-19.22l-3.9,15.61-1.11,4.43-4.17,16.65h4.94l6.86-13.08,6.16,2.88h4.22l6.17-3.5,9.1,13.7h4.94l-6.79-17.81ZM68.81,20.5l-5.65-1.87,4.87-9.3,5.97,8.99-5.19,2.17Z"/><path d="M165.49,18.89l-1.61-4.21L158.29,0h-19.22l-3.9,15.61-1.11,4.43-4.17,16.65h4.94l6.86-13.08,6.16,2.88h4.22l6.17-3.5,9.1,13.7h4.94l-6.79-17.81ZM149.96,20.5l-5.65-1.87,4.87-9.3,5.97,8.99-5.19,2.17Z"/></g><g class="wm-ink"><path d="M246.93,0l21.5,22.56,13.19-21.51L287.34,0l-17.23,36.69h-3.35L241.21,0h5.72Z"/><path d="M184.93,32.42l15.99-15.72-22.52-12.42L177.15,0l33.84,15.45v2.51l-24.77,18.74-1.3-4.28Z"/><polygon points="174.93 0 166.64 0 178.65 36.78 184.39 36.7 174.93 0"/><polygon points="243.91 36.7 227.66 36.7 221.91 36.78 209.91 0 218.19 0 218.19 .01 239.17 0 237.85 3.22 219.83 6.36 222.09 15.13 237.15 15.13 237.38 19.11 223.73 21.48 226.04 30.41 241.59 33.12 243.91 36.7"/></g></svg>
+        <select id="lang" class="lang" data-i18n-attr="aria-label:menu.language"></select>
+      </header>
+      <div class="hero"><h1 data-i18n="title">Kelime Avı</h1><p class="tagline" data-i18n="tagline"></p></div>
+      <div class="actions-row">
+        <button class="btn primary big" id="m-continue" type="button" data-i18n="menu.continue" aria-describedby="m-continue-sub"></button>
+        <button class="btn big" id="m-multi" type="button" data-i18n="menu.multi"></button>
+        <small class="hint" id="m-continue-sub"></small>
       </div>
+      <nav class="rows-nav">
+        <button id="m-packs" type="button"><b data-i18n="menu.packs"></b><small id="m-packs-sub"></small></button>
+        <button id="m-daily" type="button"><b data-i18n="menu.daily"></b><small id="m-daily-sub"></small></button>
+        <button id="m-timed" type="button"><b data-i18n="menu.timed"></b><small id="m-timed-sub"></small></button>
+        <button id="m-stats" type="button"><b data-i18n="menu.stats"></b><small id="m-stats-sub"></small></button>
+        <button id="m-help" type="button"><b data-i18n="menu.help"></b></button>
+      </nav>
       <div class="me">
-        <img id="me-avatar" alt="" width="44" height="44">
-        <div class="me-text"><b id="me-name"></b><small id="me-sub"></small></div>
-        <span class="pill streak" id="me-streak"><svg aria-hidden="true"><use href="#i-flame"/></svg><b></b></span>
+        <img class="avatar" id="me-avatar" alt="" width="44" height="44">
+        <div class="me-main"><b id="me-name"></b><small><span id="me-sub"></span><span id="me-streak"></span></small>
+          <p class="hint" id="sign-in" hidden><button type="button" class="link" id="sign-in-link" data-i18n="signIn"></button> <span data-i18n="signInHint"></span></p></div>
       </div>
-      <p class="hint sign-in" id="sign-in" hidden><button type="button" class="link" id="sign-in-link" data-i18n="signIn"></button> <span data-i18n="signInHint"></span></p>
     </div>
-    <div class="menu-grid">
-      <button class="tile tile-main" id="m-continue" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span><b data-i18n="menu.continue"></b><small id="m-continue-sub"></small></span></button>
-      <button class="tile" id="m-packs" type="button"><svg aria-hidden="true"><use href="#i-layers"/></svg><span><b data-i18n="menu.packs"></b><small id="m-packs-sub"></small></span></button>
-      <button class="tile tile-daily" id="m-daily" type="button"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span><b data-i18n="menu.daily"></b><small id="m-daily-sub"></small></span></button>
-      <button class="tile tile-timed" id="m-timed" type="button"><svg aria-hidden="true"><use href="#i-clock"/></svg><span><b data-i18n="menu.timed"></b><small id="m-timed-sub"></small></span></button>
-      <button class="tile tile-multi" id="m-multi" type="button"><svg aria-hidden="true"><use href="#i-users"/></svg><span><b data-i18n="menu.multi"></b><small data-i18n="menu.multiSub"></small></span></button>
-      <button class="tile" id="m-stats" type="button"><svg aria-hidden="true"><use href="#i-trophy"/></svg><span><b data-i18n="menu.stats"></b><small id="m-stats-sub"></small></span></button>
-    </div>
-    <p class="center"><button class="link" id="m-help" type="button"><svg aria-hidden="true"><use href="#i-help"/></svg> <span data-i18n="menu.help"></span></button></p>
   </section>
 
   <!-- Paketler -->
-  <section class="screen" id="s-packs" hidden>
-    <div class="screen-head"><button class="icon-btn" data-back type="button" data-i18n-attr="aria-label:back"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h2 data-i18n="packs.title"></h2><span class="pill" id="packs-stars"></span></div>
-    <div class="packs" id="packs"></div>
+  <section class="screen split plain broad" id="s-packs" hidden>
+    <div class="pane">
+      <div class="colhead"><button class="icon-btn" data-back type="button" data-i18n-attr="aria-label:back"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h2 data-i18n="packs.title"></h2><span class="count" id="packs-stars"></span></div>
+      <div class="packs" id="packs"></div>
+    </div>
   </section>
 
   <!-- Oyun -->
@@ -131,62 +110,65 @@
     <div class="play-head">
       <button class="icon-btn" id="p-pause" type="button" data-i18n-attr="aria-label:play.pause;title:play.pause"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
       <div class="play-title"><b id="p-title"></b><small id="p-sub"></small></div>
-      <div class="timer" id="p-timer"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" class="t-bg"/><circle cx="20" cy="20" r="17" class="t-fg" id="p-timer-ring"/></svg><span id="p-time">0:00</span></div>
-      <div class="score"><small data-i18n="play.score"></small><b id="p-score">0</b></div>
     </div>
-    <div class="combo" id="p-combo" aria-hidden="true"><span class="combo-bar"><i id="p-combo-fill"></i></span><b id="p-combo-text"></b></div>
-    <div class="play-body">
-      <div class="board-wrap" id="board-wrap">
-        <div class="board" id="board" role="grid" tabindex="0"></div>
-        <div class="current" id="p-current" aria-live="polite"></div>
-      </div>
-      <aside class="side">
-        <div class="mp-scores" id="mp-scores" hidden></div>
-        <div class="words-head"><b data-i18n="play.words"></b><span class="pill" id="p-found"></span></div>
+    <div class="stats-box">
+      <div class="timer" id="p-timer"><small data-i18n="play.time"></small><span id="p-time">0:00</span><i class="t-bar"><i id="p-timer-ring"></i></i></div>
+      <div class="score"><small data-i18n="play.score"></small><b id="p-score">0</b></div>
+      <div class="coins" id="coins"><small data-i18n="play.coins"></small><b id="coins-n">0</b></div>
+    </div>
+    <div class="now">
+      <div class="combo" id="p-combo" aria-hidden="true"><b id="p-combo-text"></b><span class="combo-bar"><i id="p-combo-fill"></i></span></div>
+      <div class="current" id="p-current" aria-live="polite"></div>
+      <p class="kb-hint" data-i18n="play.keyboardHelp"></p>
+    </div>
+    <div class="board-wrap" id="board-wrap"><div class="board" id="board" role="grid" tabindex="0"></div></div>
+    <aside class="side">
+      <div class="mp-scores" id="mp-scores" hidden></div>
+      <div class="words-box">
+        <div class="words-head"><b data-i18n="play.words"></b><span id="p-found"></span></div>
         <ul class="words" id="p-words"></ul>
         <div class="bonus" id="p-bonus-box"><small data-i18n="play.bonus"></small><div id="p-bonus"></div></div>
-        <div class="actions" id="p-actions">
-          <button class="act" id="p-hint" type="button"><svg aria-hidden="true"><use href="#i-bulb"/></svg><span data-i18n="play.hint"></span><small id="p-hint-cost"></small></button>
-          <button class="act" id="p-shuffle" type="button"><svg aria-hidden="true"><use href="#i-shuffle"/></svg><span data-i18n="play.shuffle"></span></button>
-          <button class="act" id="p-rotate" type="button"><svg aria-hidden="true"><use href="#i-rotate"/></svg><span data-i18n="play.rotate"></span></button>
-        </div>
-        <div class="reactions" id="mp-react" hidden></div>
-      </aside>
-    </div>
-    <p class="kb-hint" data-i18n="play.keyboardHelp"></p>
+      </div>
+      <div class="actions" id="p-actions">
+        <button class="act" id="p-hint" type="button"><svg aria-hidden="true"><use href="#i-bulb"/></svg><span data-i18n="play.hint"></span><small id="p-hint-cost"></small></button>
+        <button class="act" id="p-shuffle" type="button"><svg aria-hidden="true"><use href="#i-shuffle"/></svg><span data-i18n="play.shuffle"></span></button>
+        <button class="act" id="p-rotate" type="button"><svg aria-hidden="true"><use href="#i-rotate"/></svg><span data-i18n="play.rotate"></span></button>
+      </div>
+      <div class="reactions" id="mp-react" hidden></div>
+    </aside>
   </section>
 
   <!-- Zamanlı ve günlük giriş -->
-  <section class="screen" id="s-intro" hidden>
-    <div class="screen-head"><button class="icon-btn" data-back type="button" data-i18n-attr="aria-label:back"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h2 id="intro-title"></h2></div>
-    <div class="card intro">
-      <div class="intro-art" id="intro-art" aria-hidden="true"></div>
-      <p id="intro-text"></p>
-      <p class="intro-meta" id="intro-meta"></p>
-      <button class="btn primary big" id="intro-start" type="button"></button>
+  <section class="screen split plain" id="s-intro" hidden>
+    <div class="pane">
+      <div class="colhead"><button class="icon-btn" data-back type="button" data-i18n-attr="aria-label:back"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h2 id="intro-title"></h2></div>
+      <p class="lead" id="intro-text"></p>
+      <p class="hint" id="intro-meta"></p>
+      <div class="actions-row"><button class="btn primary big" id="intro-start" type="button"></button></div>
     </div>
   </section>
 
   <!-- Çok oyunculu oda -->
-  <section class="screen" id="s-room" hidden>
-    <div class="screen-head"><button class="icon-btn" id="room-back" type="button" data-i18n-attr="aria-label:back"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h2 id="room-title" data-i18n="multi.title"></h2></div>
-    <div class="card" id="room-intro">
-      <p data-i18n="multi.intro"></p>
-      <form class="name-form" id="name-form" hidden>
+  <section class="screen split plain" id="s-room" hidden>
+    <div class="pane">
+    <div class="colhead"><button class="icon-btn" id="room-back" type="button" data-i18n-attr="aria-label:back"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h2 id="room-title" data-i18n="multi.title"></h2></div>
+    <div class="block" id="room-intro">
+      <p class="lead" data-i18n="multi.intro"></p>
+      <form class="nameform-box" id="name-form" hidden>
         <label for="name-input" data-i18n="multi.yourName"></label>
         <div class="row"><input id="name-input" maxlength="24" autocomplete="nickname"><button class="btn" type="submit" data-i18n="multi.saveName"></button></div>
         <small class="hint" data-i18n="multi.nameNeeded"></small>
       </form>
-      <div class="row-actions">
-        <button class="btn primary" id="room-lobby" type="button" data-i18n="multi.lobby"></button>
-        <button class="btn" id="room-quick" type="button" data-i18n="multi.quick"></button>
+      <div class="actions-row">
+        <button class="btn primary big" id="room-lobby" type="button" data-i18n="multi.lobby"></button>
+        <button class="btn big" id="room-quick" type="button" data-i18n="multi.quick"></button>
       </div>
     </div>
-    <div class="card" id="room-panel" hidden>
-      <div class="room-code"><span id="room-code"></span><button class="btn small" id="room-invite" type="button"><svg aria-hidden="true"><use href="#i-copy"/></svg> <span data-i18n="multi.invite"></span></button></div>
-      <h3 data-i18n="multi.players"></h3>
-      <ul class="room-players" id="room-players"></ul>
-      <h3 data-i18n="multi.settings"></h3>
+    <div class="block" id="room-panel" hidden>
+      <div class="room-code"><span id="room-code"></span><button class="btn small" id="room-invite" type="button"><span data-i18n="multi.invite"></span></button></div>
+      <h3 class="label" data-i18n="multi.players"></h3>
+      <ul class="list room-players" id="room-players"></ul>
+      <h3 class="label" data-i18n="multi.settings"></h3>
       <div class="room-settings" id="room-settings">
         <label><span data-i18n="multi.pack"></span><select id="rs-pack"></select></label>
         <label><span data-i18n="multi.size"></span><select id="rs-size"><option value="10">10×10</option><option value="12" selected>12×12</option><option value="14">14×14</option></select></label>
@@ -194,32 +176,32 @@
         <label><span data-i18n="multi.gridLang"></span><select id="rs-lang"></select></label>
       </div>
       <p class="hint" id="room-hint"></p>
-      <div class="row-actions">
-        <button class="btn primary" id="room-start" type="button" data-i18n="multi.start"></button>
-        <button class="btn" id="room-leave" type="button" data-i18n="multi.leave"></button>
+      <div class="actions-row">
+        <button class="btn primary big" id="room-start" type="button" data-i18n="multi.start"></button>
+        <button class="btn big" id="room-leave" type="button" data-i18n="multi.leave"></button>
       </div>
+    </div>
     </div>
   </section>
 
   <!-- İstatistik ve başarımlar -->
-  <section class="screen" id="s-stats" hidden>
-    <div class="screen-head"><button class="icon-btn" data-back type="button" data-i18n-attr="aria-label:back"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h2 data-i18n="stats.title"></h2></div>
-    <div class="stat-grid" id="stat-grid"></div>
-    <h3 data-i18n="stats.achievements"></h3>
-    <div class="ach-grid" id="ach-grid"></div>
-    <h3 data-i18n="stats.leaderboards"></h3>
-    <div class="lb-tabs" id="lb-tabs" role="tablist"></div>
-    <ol class="lb" id="lb"></ol>
+  <section class="screen split plain broad" id="s-stats" hidden>
+    <div class="pane">
+      <div class="colhead"><button class="icon-btn" data-back type="button" data-i18n-attr="aria-label:back"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h2 data-i18n="stats.title"></h2></div>
+      <div class="stat-grid" id="stat-grid"></div>
+      <section class="block"><h3 class="label" data-i18n="stats.achievements"></h3><div class="ach-grid" id="ach-grid"></div></section>
+      <section class="block"><h3 class="label" data-i18n="stats.leaderboards"></h3><div class="seg" id="lb-tabs" role="tablist"></div><ol class="list lb" id="lb"></ol></section>
+    </div>
   </section>
 </main>
 
 <!-- Pencereler -->
 <div class="modal" id="modal" hidden>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <button class="icon-btn modal-x" id="modal-x" type="button" data-i18n-attr="aria-label:close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
     <h2 id="modal-title"></h2>
     <div id="modal-body"></div>
-    <div class="row-actions" id="modal-actions"></div>
+    <div class="actions-row" id="modal-actions"></div>
   </div>
 </div>
 <div class="toasts" id="toasts" aria-live="polite"></div>

@@ -2,7 +2,7 @@
 
 [Türkçe](README.md) · **English** · Player guide: [ABOUT.en.md](ABOUT.en.md) · [ABOUT.tr.md](ABOUT.tr.md)
 
-![Word Hunt](assets/cover.png)
+![Word Hunt](assets/cover.webp)
 
 A word search game for [game.cayadev.com](https://game.cayadev.com). Drag across the letter grid to find hidden words, in Turkish or English, each with its own dictionary. Plain static files: no build step and no dependencies.
 
@@ -11,13 +11,13 @@ A word search game for [game.cayadev.com](https://game.cayadev.com). Drag across
 - **16 theme packs, 128 levels.** Each pack has 8 levels: the grid grows from 8×8 to 14×14 and the word list from 6 to 13. Early levels hide words only right and down, middle levels add diagonals, the last levels use every direction including backwards. Stars unlock new packs.
 - **Daily puzzle.** A seed made from the date and language gives everyone the same grid. Solving on consecutive days grows your streak, and the result can be copied to the clipboard.
 - **Time attack.** 120 seconds; each word adds 4 seconds, clearing a grid adds 10 seconds, 200 points and a fresh grid.
-- **Multiplayer race.** 2 to 8 players on the same grid; whoever finds a word first takes it. The host picks the theme, grid size, duration and grid language. Invite link, live scoreboard, emoji reactions, late join and host hand-over.
+- **Multiplayer race.** 2 to 8 players on the same grid; whoever finds a word first takes it. The host picks the theme, grid size, duration and grid language. Invite link, live scoreboard, quick reactions, late join and host hand-over.
 - **Scoring.** Points per letter, a bonus for 8+ letters, +20% backwards, +10% diagonal; words found within 7 seconds of each other grow a combo multiplier up to 3×. Time and no-hint bonuses at the end of a level, 1 to 3 stars.
 - **Bonus words.** A word that isn't on the list but is in that language's dictionary and readable in the grid gives bonus points and coins.
 - **Hint, shuffle, rotate.** A hint costs 20 coins: the first lights up the word's first letter, the second shows its position. Shuffle refreshes only the filler letters (words stay put). Rotate turns the grid 90°.
 - **18 achievements and 4 leaderboards** (time attack, total words, daily streak, total stars).
 - **Turkish letter rules.** The grid and words use each language's own uppercase rules (i → İ, ı → I). Filler letters follow the language's letter frequencies, with more "decoy" letters from the hidden words as levels get harder. Grids where a hidden word can be read twice are thrown away and regenerated.
-- **Look and feel.** The CaYaDev visual language: dark navy surfaces, hairline cards, teal and red accents, plus a light theme. Found words get colored capsules, letters are dealt in, sparkles and confetti are drawn on a canvas. All icons and the cover are original.
+- **Look and feel.** The CaYaDev visual language: flat near-black surface, the 14 degree cut and a single red main action. A letter board solves itself in the menu; found words get flat coloured ribbons. All icons and the cover are original.
 - **Sound.** Every effect is synthesized with WebAudio (no audio files): rising notes while selecting, an arpeggio when a word is found, brighter as the combo grows.
 - **Accessibility.** Touch (drag or tap-tap), mouse and keyboard (arrow keys, Space, Esc; H hint, S shuffle, R rotate, P pause). `prefers-reduced-motion` plus a manual "Reduce motion" switch, high contrast and a left-handed layout.
 
@@ -76,7 +76,7 @@ Node 22 or newer is enough; nothing is installed. The tests:
 - `content.test.js`: dictionaries (alphabet, duplicates, enough short words), identical translation keys and working formats in both languages, every key used in the code exists, achievements and leaderboards match `cayagame.json`, image sizes. If the GameCaYaDev-System repo sits in a sibling folder (or `GAMECAYADEV_DIR` points to it), `cayagame.json` is run through the site's own validator.
 - `play.test.js` and `multi.test.js`: all of the game's scripts run in a small fake DOM; levels, hints, shuffle, rotate, keyboard, the daily puzzle, time attack, language switching and a real multiplayer race between two pages (claiming words, the "taken" warning, end of race, host hand-over) are exercised end to end.
 
-To regenerate the images: `python tools/images.py` (needs Pillow).
+The icon, cover and the living scene in the menu use the same drawing helper (`js/iso.js`, `js/scene.js`).
 
 ## Dictionaries
 

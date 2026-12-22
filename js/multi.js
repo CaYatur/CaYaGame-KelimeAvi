@@ -17,14 +17,15 @@
 
   function create(A) {
     var G = A.G; var Core = A.Core; var $ = A.$; var t = A.t; var el = A.el;
-    var REACTIONS = ['👏', '🔥', '😮', '😅', '🎉'];
+    // Ağdan giden işaretler eskisi gibi; ekranda kısa söz olarak görünür
+    var REACTIONS = { '👏': 'clap', '🔥': 'fire', '😮': 'wow', '😅': 'phew', '🎉': 'gg' };
     var clock = { left: 0, at: 0, total: 1 }; var hostTimer = null; var lastRound = null; var pendingStart = false; var disconnected = {};
     function reportPlayer(pid) {
       if (!pid || pid === me() || !G.rooms.report) return;
       G.rooms.report(pid).catch(function (err) { if (err && err.code !== 'CANCELLED') A.toast(t('multi.reportFailed'), 'bad'); });
     }
     function makeReportBtn(p) {
-      var b = el('button', 'btn-report', t('multi.report'));
+      var b = el('button', 'textlink btn-report', t('multi.report'));
       b.type = 'button';
       b.dataset.report = p.id;
       b.setAttribute('aria-label', t('multi.reportPlayer', { name: p.name || t('guest') }));
@@ -48,7 +49,7 @@
     function needName() { return !G.player.signedIn && !G.player.name; }
     $('name-form').addEventListener('submit', function (e) {
       e.preventDefault();
-      G.player.setName($('name-input').value).then(function () { render(); A.toast('✓'); }).catch(function () { A.toast(t('multi.nameNeeded'), 'bad'); });
+      G.player.setName($('name-input').value).then(function () { render(); A.toast(t('saved')); }).catch(function () { A.toast(t('multi.nameNeeded'), 'bad'); });
     });
     $('room-lobby').addEventListener('click', function () { if (needName() && G.env !== 'hub') { $('name-input').focus(); A.toast(t('multi.nameNeeded'), 'bad'); return; } A.Audio.play('click'); G.rooms.openLobby().catch(function () {}); });
     $('room-quick').addEventListener('click', function () { if (needName() && G.env !== 'hub') { $('name-input').focus(); A.toast(t('multi.nameNeeded'), 'bad'); return; } A.Audio.play('click'); G.rooms.quickJoin({}).catch(function (e) { A.toast(String(e && e.code || e), 'bad'); }); });
@@ -262,7 +263,8 @@
         var row = el('div', 'mp-row' + (p.id === me() ? ' me' : '') + (p.gone ? ' gone' : ''));
         row.style.setProperty('--pc', colorOf(p.id)); row.dataset.id = p.id;
         var img = el('img'); img.alt = ''; img.width = 28; img.height = 28; img.src = p.avatar || A.defaultAvatar; row.appendChild(img);
-        row.appendChild(el('span', 'name', (i === 0 && p.score > 0 ? '👑 ' : '') + p.name));
+        row.appendChild(el('span', 'name', p.name));
+        if (i === 0 && p.score > 0) row.appendChild(A.icon('crown', 'lead'));
         row.appendChild(el('b', '', G.i18n.number(p.score)));
         if (p.id !== me() && G.rooms.report) row.appendChild(makeReportBtn(p));
         var bar = el('i', 'mp-bar'); bar.style.width = (p.score / max * 100) + '%'; row.appendChild(bar);
@@ -273,17 +275,17 @@
     }
     function renderReactions() {
       var box = $('mp-react'); box.innerHTML = '';
-      REACTIONS.forEach(function (e) {
-        var b = el('button', 'react', e); b.type = 'button'; b.setAttribute('aria-label', t('multi.react') + ' ' + e);
+      Object.keys(REACTIONS).forEach(function (e) {
+        var b = el('button', 'react', t('react.' + REACTIONS[e])); b.type = 'button'; b.setAttribute('aria-label', t('multi.react') + ': ' + t('react.' + REACTIONS[e]));
         b.addEventListener('click', function () { G.rooms.send({ t: 'react', e: e }, { to: 'all' }).catch(function () {}); });
         box.appendChild(b);
       });
     }
     function showReaction(from, e) {
-      if (REACTIONS.indexOf(e) < 0) return;
+      if (!Object.prototype.hasOwnProperty.call(REACTIONS, e)) return;
       var row = document.querySelector('.mp-row[data-id="' + CSS.escape(String(from)) + '"]');
       var r = (row || $('mp-scores')).getBoundingClientRect();
-      A.floatText(r.right - 30, r.top + r.height / 2, e);
+      A.floatText(r.left + r.width / 2, r.top + r.height / 2, t('react.' + REACTIONS[e]), '#fff');
     }
 
     function showEnd(e) {
@@ -309,7 +311,7 @@
       var actions = [];
       actions.push({ label: G.rooms.isHost ? t('multi.rematch') : t('multi.players'), primary: true, run: function () { A.show('s-room', true); render(); } });
       actions.push({ label: t('multi.leave'), run: leave });
-      A.modal(title, body, actions, { noClose: true });
+      A.modal(title, body, actions, { noClose: true, result: true });
     }
 
     function onMessage(m) {

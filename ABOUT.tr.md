@@ -5,7 +5,7 @@ Harf ızgarasına saklanmış kelimeleri bul: ilk harfe bas, parmağını ya da 
 - **Konu paketleri:** Hayvanlar, Yemekler, Uzay, Müzik, Deniz ve daha fazlası. 16 paket, her pakette 8 seviye; toplam 128 seviye. Izgara 8×8'den 14×14'e büyürken kelime sayısı 6'dan 13'e çıkar ve yönler zorlaşır. Kazandığın yıldızlar yeni paketleri açar.
 - **Günün bulmacası:** Bugün herkes aynı ızgarayı çözer. Her gün çözersen serin büyür; sonucunu kopyalayıp paylaşabilirsin.
 - **Zamana karşı:** 2 dakikan var. Her kelime süre ekler, ızgarayı bitirirsen yeni bir ızgara gelir.
-- **Arkadaşlarla yarış:** 2 ile 8 oyuncu aynı ızgarada yarışır. Bir kelimeyi ilk bulan alır; uzun ve ters kelimeler daha çok puan getirir. Oda sahibi konuyu, ızgara boyunu, süreyi ve ızgara dilini seçer; davet bağlantısı, canlı puan tablosu ve tepki emojileri var.
+- **Arkadaşlarla yarış:** 2 ile 8 oyuncu aynı ızgarada yarışır. Bir kelimeyi ilk bulan alır; uzun ve ters kelimeler daha çok puan getirir. Oda sahibi konuyu, ızgara boyunu, süreyi ve ızgara dilini seçer; davet bağlantısı, canlı puan tablosu ve kısa tepkiler var.
 - **18 başarım ve 4 skor tablosu** (zamana karşı, toplam kelime, günlük seri, toplam yıldız).
 - **Rahat oynanış:** Klavyeyle oynama, hareket azaltma, yüksek karşıtlık ve solak düzen ayarları.
 

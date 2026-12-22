@@ -2,7 +2,7 @@
 
 **Türkçe** · [English](README.en.md) · Oyuncu tanıtımı: [ABOUT.tr.md](ABOUT.tr.md) · [ABOUT.en.md](ABOUT.en.md)
 
-![Kelime Avı](assets/cover.png)
+![Kelime Avı](assets/cover.webp)
 
 [game.cayadev.com](https://game.cayadev.com) için kelime bulmaca oyunu. Harf ızgarasına saklanmış kelimeleri sürükleyerek bulursun; Türkçe ve İngilizce iki ayrı sözlükle oynanır. Statik dosyalardan oluşur, derleme ve bağımlılık yoktur.
 
@@ -11,13 +11,13 @@
 - **16 konu paketi, 128 seviye.** Her pakette 8 seviye: ızgara 8×8'den 14×14'e büyür, kelime sayısı 6'dan 13'e çıkar. İlk seviyeler yalnız sağa ve aşağı, ortadakiler çapraz, son seviyeler bütün yönler ve tersler. Yıldızlar yeni paketleri açar.
 - **Günün bulmacası.** Tarih ve dilden üretilen tohumla herkes aynı ızgarayı görür. Ardışık günlerde seri büyür, sonuç panoya kopyalanır.
 - **Zamana karşı.** 120 saniye; her kelime +4 saniye, ızgarayı bitirmek +10 saniye, 200 puan ve yeni ızgara.
-- **Çok oyunculu yarış.** 2 ile 8 oyuncu aynı ızgarada; bir kelimeyi ilk bulan alır. Host konu, ızgara boyu, süre ve ızgara dilini seçer. Davet bağlantısı, canlı puan tablosu, tepki emojileri, geç katılma ve host ayrılınca devir.
+- **Çok oyunculu yarış.** 2 ile 8 oyuncu aynı ızgarada; bir kelimeyi ilk bulan alır. Host konu, ızgara boyu, süre ve ızgara dilini seçer. Davet bağlantısı, canlı puan tablosu, kısa tepkiler, geç katılma ve host ayrılınca devir.
 - **Puan.** Harf başına puan, 8 harf ve üstüne ek ödül, tersten %20, çapraz %10; 7 saniye içinde art arda bulunan kelimeler seri çarpanını 3 katına kadar büyütür. Seviye sonunda süre ve ipucusuz ödülü, 1 ile 3 yıldız.
 - **Bonus kelimeler.** Listede olmayan ama o dilin sözlüğündeki bir kelime ızgarada okunuyorsa bonus puan ve altın verir.
 - **İpucu, karıştır, döndür.** İpucu 20 altın: ilk ipucu kelimenin ilk harfini parlatır, ikincisi yerini gösterir. Karıştır yalnız boş harfleri yeniler (kelimeler yerinde kalır). Döndür ızgarayı 90° çevirir.
 - **18 başarım ve 4 skor tablosu** (zamana karşı, toplam kelime, günlük seri, toplam yıldız).
 - **Türkçe harf kuralları.** Izgara ve kelimeler dilin kendi büyük harf kuralıyla yazılır (i → İ, ı → I). Doldurma harfleri dilin harf sıklığıyla seçilir; zorluk arttıkça kelimelerdeki harflerden "yem" harf eklenir. Aranan kelimenin ızgarada ikinci kez okunduğu ızgaralar atılıp yeniden üretilir.
-- **Görünüm.** CaYaDev sitelerinin görsel diliyle: koyu lacivert yüzeyler, ince çizgili kartlar, teal ve kırmızı vurgu, açık tema. Kelimeler renkli kapsüllerle işaretlenir, harfler dağıtılarak gelir; kıvılcım ve konfeti efektleri canvas ile çizilir. Bütün simgeler ve kapak özgündür.
+- **Görünüm.** CaYaDev görsel dili: düz siyaha yakın yüzey, 14 derecelik kesim, tek kırmızı ana eylem. Menüde harf tahtası kendi kendine çözülür; oyunda bulunan kelimeler düz renkli şeritlerle işaretlenir. Bütün simgeler ve kapak özgündür.
 - **Ses.** Bütün efektler WebAudio ile anlık üretilir (ses dosyası yok): seçimde yükselen notalar, bulunca arpej, seri büyüdükçe daha parlak ses.
 - **Erişilebilirlik.** Dokunmatik (sürükle ya da iki dokunuş), fare ve klavye (ok tuşları, Boşluk, Esc; H ipucu, S karıştır, R döndür, P duraklat). `prefers-reduced-motion` ve elle "Hareketleri azalt", yüksek karşıtlık, solak düzen.
 
@@ -76,7 +76,7 @@ Node 22 ya da üstü yeterli, paket kurulmaz. Testler:
 - `content.test.js`: sözlükler (alfabe, tekrar, yeterli kısa kelime), iki dilde aynı çeviri anahtarları ve biçimler, kodda kullanılan her anahtarın varlığı, başarım ve skor tablolarının `cayagame.json` ile eşleşmesi, görsel boyutları. GameCaYaDev-System deposu yan klasördeyse (ya da `GAMECAYADEV_DIR` ile gösterilirse) `cayagame.json` sitenin kendi denetleyicisinden geçirilir.
 - `play.test.js` ve `multi.test.js`: oyunun bütün betikleri küçük bir sahte DOM'da çalıştırılır; seviye, ipucu, karıştır, döndür, klavye, günlük bulmaca, zamana karşı, dil değişimi ve iki sayfa arasında gerçek bir çok oyunculu yarış (kelime kapma, alınmış uyarısı, yarış sonu, host devri) uçtan uca denenir.
 
-Görselleri yeniden üretmek için: `python tools/images.py` (Pillow gerekir).
+Simge, kapak ve menüdeki canlı sahne aynı çizim yardımcısıyla (`js/iso.js`, `js/scene.js`) üretilir.
 
 ## Sözlükler
 
